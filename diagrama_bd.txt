@@ -1,0 +1,89 @@
+Table categorias {
+  id integer [primary key]
+  nombre varchar
+  slug varchar
+  descripcion varchar
+  is_active boolean
+  created_at timestamp
+}
+
+Table marcas {
+  id integer [primary key]
+  nombre varchar
+  slug varchar
+  logo_url varchar
+  descripcion varchar
+  website varchar
+  is_active boolean
+  created_at timestamp
+}
+
+Table productos {
+  id integer [primary key]
+  nombre varchar
+  slug varchar
+  id_categoria integer
+  id_marca integer
+  color varchar
+  descripcion varchar
+  precio decimal
+  precio_original decimal
+  stock integer
+  is_active boolean
+  created_at timestamp
+}
+
+table img_productos {
+  id integer [primary key]
+  id_producto integer
+  imagen_url varchar
+  alt_text varchar
+  is_primary boolean
+  order integer
+}
+
+table users {
+  id integer [primary key]
+  username varchar
+  email email
+  password password
+}
+
+table user_profile {
+  id integer [primary key]
+  id_usuario integer
+  nombre varchar
+  apellido varchar
+  telefono varchar
+  direccion varchar
+  codigo_postal varchar
+  created_at timestamp
+}
+
+table carrito {
+  id integer [primary key]
+  id_usuario integer
+  created_at timestamp
+}
+
+table carrito_items {
+  id integer [primary key]
+  id_carrito integer
+  id_producto integer
+  cantidad integer
+  added_at timestamp
+}
+
+Ref: "categorias"."id" < "productos"."id_categoria"
+
+Ref: "marcas"."id" < "productos"."id_marca"
+
+Ref: "productos"."id" < "img_productos"."id_producto"
+
+Ref: "users"."id" - "carrito"."id_usuario"
+
+Ref: "carrito"."id" < "carrito_items"."id_carrito"
+
+Ref: "productos"."id" < "carrito_items"."id_producto"
+
+Ref: "user_profile"."id_usuario" - "users"."id"

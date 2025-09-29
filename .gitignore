@@ -1,0 +1,55 @@
+# Entorno virtual
+venv/
+ENV/
+env/
+*.pyc
+__pycache__/
+
+# Archivos de configuración y logs
+*.log
+*.pot
+*.mo
+*.swp
+*.swo
+*.sqlite3
+*.db
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de Django
+*.py[cod]
+db.sqlite3
+media/
+staticfiles/
+local_settings.py
+
+# Archivos de migraciones
+*/migrations/
+*/migrations/*.py
+*/migrations/*.pyc
+
+# Archivos de compilación
+build/
+dist/
+*.egg-info/
+
+# Archivos de IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Archivos de pruebas
+.coverage
+htmlcov/
+.tox/
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+
+# Archivos de Docker
+*.env
+docker-compose.override.yml
